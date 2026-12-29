@@ -231,6 +231,116 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
   .gallery-grid img{transition:none}
   .btn{transition:none}
 }
+
+/* Navigation and controls */
+:root{--honey:#EAC073;--gold-deep:#84591C}
+html{scroll-padding-top:76px}
+nav{transition:height .25s,box-shadow .25s}
+nav.scrolled{height:64px}
+.nav-logo img{transition:height .25s}
+.scrolled .nav-logo img{height:46px}
+.nav-links a:not(.nav-cta){position:relative;padding:14px 0}
+.nav-links a:not(.nav-cta)::after{content:'';position:absolute;inset:auto 0 4px;height:2px;background:var(--honey);transform:scaleX(0);transition:transform .22s}
+.nav-links a:is(:hover,[aria-current])::after{transform:scaleX(1)}
+.nav-links a:is(:hover,[aria-current]){color:var(--honey)}
+.btn-gold,.nav-links .nav-cta,.mobile-menu .m-cta:not(.alt),.nav-enquire{background:var(--honey);color:var(--pine);box-shadow:none}
+.btn-gold:hover,.nav-links .nav-cta:hover,.nav-enquire:hover{background:#F8D594;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.nav-enquire{display:none}
+.mobile-menu{max-width:none;max-height:none;width:100%;height:100%;border:0;padding:72px 20px 36px;gap:clamp(20px,4vh,32px);overflow:auto;justify-content:safe center}
+.mobile-menu:not([open]){display:none}
+.mobile-menu[open]{opacity:1;pointer-events:auto}
+.menu-close{position:absolute;right:14px;top:10px;width:48px;height:48px;font:32px/1 var(--body);color:var(--cream);background:none;border:none;cursor:pointer}
+body:has(.mobile-menu[open]){overflow:hidden}
+
+/* Keep the riders visible beside the title */
+#hero{min-height:clamp(680px,89svh,960px);align-items:center}
+#hero-a{background-image:url('images/gallery-new-30.jpg')}
+#hero::after{background:linear-gradient(90deg,rgba(9,30,20,.89),rgba(12,33,23,.64) 34%,rgba(12,33,23,.04) 76%),linear-gradient(0deg,#0d241988,transparent 58%)}
+.hero-content{padding:132px 28px 62px}
+.hero-eyebrow{display:flex;align-items:center;gap:14px;font-size:.76rem;letter-spacing:.16em;color:#F5D79E}
+.hero-eyebrow::before{content:'';height:1px;width:38px;background:currentColor}
+.hero-content h1{font-size:clamp(3.35rem,5.55vw,5.05rem);line-height:1.04;letter-spacing:-.035em;max-width:none}
+.hero-content h1 em{display:block;color:#F6CF89}
+.hero-sub{font-size:1.16rem;line-height:1.55;max-width:44ch;color:var(--white);margin:24px 0 30px}
+.hero-btns{align-items:center;gap:26px}
+.hero-btns .btn-gold{padding:18px 24px}
+.hero-btns .btn-gold::after{content:'→';font:20px/0 var(--body);margin-left:14px;vertical-align:-1px}
+.hero-btns .btn-ghost{padding:15px 0;border:0;border-radius:0;text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--honey)}
+.hero-btns .btn-ghost:hover{background:none;color:#F5D79E}
+.section-title{text-wrap:balance;letter-spacing:-.025em}
+.section{padding:clamp(72px,7vw,100px) 0}
+.parents-grid,.steps,.price-grid,.gallery-grid{margin-top:48px}
+#pricing .eyebrow,.price small{color:var(--honey)}
+.price-label{color:#C7DCC1;line-height:1.4}
+.price-sub,.price-note{color:#DCE5D8}
+.price-card p.desc{color:var(--cream)}
+@media(max-width:1050px){
+  .nav-links{gap:20px}
+  .step,.price-card{padding:32px 22px}
+}
+@media(max-width:900px){
+  html{scroll-padding-top:68px}
+  nav{height:68px}
+  nav.scrolled{height:58px}
+  .nav-inner{padding:0 12px 0 20px;gap:8px}
+  .nav-logo img{height:46px}
+  .scrolled .nav-logo img{height:40px}
+  .nav-enquire{display:block;margin-left:auto;text-decoration:none;padding:14px 16px;font:700 .75rem/1 var(--body);letter-spacing:.09em;text-transform:uppercase;border-radius:6px}
+  .hamburger{min-height:44px;justify-content:center}
+  .section{padding:60px 0}
+  .steps,.parents-grid,.price-grid,.gallery-grid{margin-top:34px}
+  .step{padding:24px}
+  .step-num{float:left;width:36px;height:36px;font-size:1.1rem;margin:0 14px 0 0}
+  .step h3{line-height:36px}
+  .step p{clear:both}
+  .price-grid,.price-grid + .price-grid,.steps{gap:18px}
+  .price-grid + .price-grid{margin-top:18px}
+  .price-label{margin-bottom:10px}
+  .price-card{padding:26px 24px}
+  .price{font-size:2.45rem}
+  .price-sub{margin:8px 0 12px}
+  .rosette{width:62px;right:16px;top:-16px}
+  .contact-grid{gap:32px}
+  .map-wrap iframe{height:275px}
+}
+@media(max-width:650px){
+  #hero{min-height:clamp(650px,91svh,800px);align-items:flex-end}
+  .hero-layer{top:58px;bottom:32%;background-position:66% center}
+  #hero::after{background:linear-gradient(0deg,#112E22 0%,#112E22 33%,rgba(13,38,26,.88) 45%,rgba(12,31,20,.08) 80%)}
+  .hero-content{padding:clamp(220px,32svh,290px) 22px 40px}
+  .hero-eyebrow{font-size:.68rem;letter-spacing:.11em;gap:9px;margin-bottom:16px;text-shadow:0 1px 5px #14281A}
+  .hero-eyebrow::before{width:22px}
+  .hero-content h1{font-size:clamp(2.42rem,11.3vw,3.55rem)}
+  .hero-sub{font-size:1.04rem;line-height:1.5;margin:18px 0 24px}
+  .hero-btns{gap:18px}
+  .hero-btns .btn{font-size:.73rem;letter-spacing:.07em}
+  .hero-btns .btn-gold{padding:17px 15px}
+  .hero-btns .btn-gold::after{margin-left:8px}
+  .wrap{padding:0 21px}
+  .rail{padding:16px 0}
+  .rail-inner{display:grid;grid-template-columns:1fr 1fr;padding:0 8px;gap:8px 0;font-size:.66rem;letter-spacing:.06em}
+  .rail-inner span+span::before{display:none}
+  .rail-inner span:nth-child(even){border-left:1px solid var(--rail)}
+  .section{padding:50px 0}
+  .about-imgs img:first-child{height:245px}
+  .about-imgs img:last-child{height:154px}
+  .parents-grid{gap:26px}
+  .parent-card h3{margin:12px 0 6px}
+  .contact-info,.form-card,.frow>*{min-width:0;overflow-wrap:anywhere}
+  .form-card{padding:26px 18px}
+  select{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  nav,.nav-logo img,.nav-links a::after{transition:none}
+}
+@media(max-width:350px){
+  .hero-btns{gap:12px}
+  .hero-btns .btn-gold::after{display:none}
+  .hero-btns .btn-gold{padding-inline:12px}
+  .hero-content{padding-inline:16px}
+}
+#contact-form,#contact-details{scroll-margin-top:26px}
 </style>
 </head>
 <body>
@@ -248,13 +358,15 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact-details" class="nav-cta">Book a Lesson</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+    <a class="nav-enquire" href="#contact-form">Enquire</a>
+    <button aria-controls="mobile-menu" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
-<div class="mobile-menu" id="mobile-menu">
+<dialog class="mobile-menu" id="mobile-menu" aria-label="Site menu">
+  <button class="menu-close" type="button" aria-label="Close menu" onclick="closeMenu()">×</button>
   <a href="#about" onclick="closeMenu()">About</a>
   <a href="#how" onclick="closeMenu()">How It Works</a>
   <a href="#pricing" onclick="closeMenu()">Pricing</a>
@@ -262,19 +374,19 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
   <a href="#contact-details" class="m-cta" onclick="closeMenu()">Book a Lesson</a>
   <a href="#contact-form" class="m-cta alt" onclick="closeMenu()">Send a Message</a>
   <a href="tel:0274546516" class="m-phone">or call (027) 454 6516</a>
-</div>
+</dialog>
 
 <!-- HERO -->
 <header id="hero">
   <div class="hero-layer" id="hero-a"></div>
   <div class="hero-layer" id="hero-b" style="opacity:0"></div>
   <div class="hero-content hero-load">
-    <p class="hero-eyebrow">Hawke's Bay · Children &amp; Adults · 35 years teaching</p>
-    <h1>The most fun you'll have <em>on horseback</em></h1>
-    <p class="hero-sub">Horse riding lessons for children aged 5 and up and adults of all experience levels, led by experienced equestrian and instructor Janine Emerson.<br><br>Whether you're getting in the saddle for the very first time, returning to riding after years away, or looking to develop your jumping and horsemanship skills, you'll feel right at home at Acreswild.</p>
+    <p class="hero-eyebrow">Hawke's Bay · 35+ years teaching</p>
+    <h1>The most fun<br>you'll have <em>on horseback</em></h1>
+    <p class="hero-sub">Horse riding lessons in Hawke’s Bay for adults and children aged 5 and up. From your first ride to finding your confidence in the saddle again, you’re welcome here.</p>
     <div class="hero-btns">
       <a href="#contact-details" class="btn btn-gold">Book a Lesson</a>
-      <a href="#about" class="btn btn-ghost">Learn More</a>
+      <a href="#pricing" class="btn btn-ghost">Explore Pricing</a>
     </div>
   </div>
 </header>
@@ -282,7 +394,7 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
 <!-- FACTS RAIL -->
 <div class="rail" role="presentation">
   <div class="rail-inner">
-    <span>Ages 5 through to adults</span>
+    <span>Children &amp; adults</span>
     <span>Term blocks of 10</span>
     <span>Holiday programmes</span>
     <span>Fun days</span>
@@ -550,7 +662,7 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
         </div>
         <div class="fgroup">
           <label for="f-child">Rider's age &amp; experience level</label>
-          <input id="f-child" type="text" placeholder="e.g. adult beginner or age 8, riding for a year" />
+          <input id="f-child" type="text" placeholder="e.g. adult, complete beginner" />
         </div>
         <div class="fgroup">
           <label for="f-msg">Message</label>
@@ -645,57 +757,37 @@ var FORMSPREE_ENDPOINT = 'https://formspree.io/f/mlgyzlbo';
 
 /* ---------- nav ---------- */
 var nav = document.getElementById('nav');
-window.addEventListener('scroll', function(){
-  nav.classList.toggle('scrolled', window.scrollY > 10);
-}, {passive:true});
-
+var menu = document.getElementById('mobile-menu');
+var trigger = document.getElementById('hamburger');
 function toggleMenu(){
-  var b = document.getElementById('hamburger');
-  var m = document.getElementById('mobile-menu');
-  var open = m.classList.toggle('open');
-  b.classList.toggle('open', open);
-  b.setAttribute('aria-expanded', open);
-  document.body.style.overflow = open ? 'hidden' : '';
+  menu.showModal();
+  trigger.setAttribute('aria-expanded','true');
 }
-function closeMenu(){
-  document.getElementById('hamburger').classList.remove('open');
-  document.getElementById('mobile-menu').classList.remove('open');
-  document.getElementById('hamburger').setAttribute('aria-expanded','false');
-  document.body.style.overflow = '';
+function closeMenu(){ menu.close(); }
+menu.addEventListener('close', function(){trigger.setAttribute('aria-expanded','false');});
+window.matchMedia('(min-width:901px)').addEventListener('change',function(e){
+  if(e.matches && menu.open) closeMenu();
+});
+var links = Array.from(nav.querySelectorAll('.nav-links a'));
+var targets = links.map(function(link){return document.querySelector(link.hash);});
+var currentLink;
+function updateNav(){
+  nav.classList.toggle('scrolled',window.scrollY>32);
+  var active;
+  targets.forEach(function(el,i){
+    if(el.getBoundingClientRect().top <= 135) active=links[i];
+  });
+  if(active!==currentLink){
+    if(currentLink) currentLink.removeAttribute('aria-current');
+    if(active) active.setAttribute('aria-current','location');
+    currentLink=active;
+  }
 }
+window.addEventListener('scroll',updateNav,{passive:true});
+window.addEventListener('resize',updateNav);
+updateNav();
 
-/* ---------- hero slideshow ---------- */
-var heroImages = [
-  'images/gallery-new-30.jpg'
-];
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var layerA = document.getElementById('hero-a');
-var layerB = document.getElementById('hero-b');
-var heroIdx = 0, showingA = true;
-
-layerA.style.backgroundImage = "url('" + heroImages[0] + "')";
-
-function preload(src, cb){
-  var i = new Image();
-  i.onload = cb; i.onerror = cb;
-  i.src = src;
-}
-
-if (!reduceMotion && heroImages.length > 1) {
-  setInterval(function(){
-    heroIdx = (heroIdx + 1) % heroImages.length;
-    var next = heroImages[heroIdx];
-    preload(next, function(){
-      var incoming = showingA ? layerB : layerA;
-      var outgoing = showingA ? layerA : layerB;
-      incoming.style.backgroundImage = "url('" + next + "')";
-      incoming.style.opacity = '1';
-      outgoing.style.opacity = '0';
-      showingA = !showingA;
-    });
-  }, 4000);
-}
-
 /* ---------- scroll reveal ---------- */
 if (!reduceMotion && 'IntersectionObserver' in window) {
   var io = new IntersectionObserver(function(entries){
