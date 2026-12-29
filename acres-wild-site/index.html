@@ -143,6 +143,7 @@ nav.scrolled{box-shadow:0 3px 20px rgba(0,0,0,.28)}
 #pricing .eyebrow{color:var(--gold)}
 #pricing .lede{color:rgba(247,242,231,.75)}
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:64px}
+.price-grid + .price-grid{margin-top:26px;grid-template-columns:repeat(2,1fr)}
 .price-card{background:var(--pine-2);border:1px solid rgba(247,242,231,.14);border-radius:var(--radius);padding:38px 32px;position:relative;display:flex;flex-direction:column}
 .price-card.featured{border:1.5px solid var(--gold);background:var(--pine-3)}
 .price-label{font:700 .74rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#A8C3A0;margin-bottom:20px}
@@ -205,7 +206,8 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
   .about-imgs img:last-child{margin-top:-56px}
   .parents-grid{grid-template-columns:1fr;gap:40px}
   .steps{grid-template-columns:1fr;gap:24px}
-  .price-grid{grid-template-columns:1fr;gap:36px}
+  .price-grid,.price-grid + .price-grid{grid-template-columns:1fr;gap:36px}
+  .price-grid + .price-grid{margin-top:36px}
   .gallery-grid{grid-template-columns:repeat(2,1fr)}
   /* contact: details first, form second, map last */
   .contact-grid{display:flex;flex-direction:column;gap:48px}
@@ -365,7 +367,7 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
       <div class="step">
         <div class="step-num">3</div>
         <h3>Ride and grow</h3>
-        <p>Most families book a block of 10 lessons per term to secure their spot. As skills develop, riders progress into jumping and more advanced horsemanship.</p>
+        <p>Book a weekly spot for the term and pay upfront or each week. Casual lessons are available too. As skills develop, riders progress into jumping and more advanced horsemanship.</p>
       </div>
     </div>
   </div>
@@ -389,17 +391,26 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
             <text x="0" y="8" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="8.5" fill="#C9953A">popular</text>
           </g>
         </svg>
-        <p class="price-label">Weekly Lessons</p>
-        <p class="price"><small>$</small>400</p>
-        <p class="price-sub">per term · block of 10 lessons</p>
-        <p class="desc">One lesson a week through the school term. The block secures your child's regular spot and their pony. This is how most Acreswild families ride.</p>
+        <p class="price-label">Prepaid Term</p>
+        <p class="price"><small>$</small>420</p>
+        <p class="price-sub">10 two-hour lessons · $42 per lesson</p>
+        <p class="desc">Pay upfront at the start of term to reserve your child’s weekly spot for 10 weeks. If you miss a lesson, contact Janine to arrange a catch-up.</p>
+      </div>
+      <div class="price-card">
+        <p class="price-label">Weekly Pay-As-You-Go</p>
+        <p class="price"><small>$</small>50</p>
+        <p class="price-sub">per two-hour lesson · children</p>
+        <p class="desc">Reserve your child’s weekly spot for the term and pay each time they ride.</p>
+        <p class="desc" style="margin-top:12px"><strong>Need to cancel?</strong> Let Janine know by the morning of the lesson. If you cancel later or miss the lesson without notice, the $50 fee still applies.</p>
       </div>
       <div class="price-card">
         <p class="price-label">Casual Lesson</p>
-        <p class="price"><small>$</small>45–<small>$</small>55</p>
-        <p class="price-sub">$45 kids · $55 adults</p>
-        <p class="desc">A one-off lesson, subject to availability. Always book ahead, as we can't guarantee a spot on the day.</p>
+        <p class="price"><small>$</small>55</p>
+        <p class="price-sub">per lesson · children and adults</p>
+        <p class="desc">Book a one-off ride without committing to a term. Places depend on availability, so please book ahead.</p>
       </div>
+    </div>
+    <div class="price-grid reveal-stagger">
       <div class="price-card">
         <p class="price-label">Holiday Programme</p>
         <p class="price"><small>$</small>45–<small>$</small>75</p>
@@ -425,7 +436,7 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
         <p class="desc">Customised riding for schools and special interest groups. Get in touch and we'll put together something that fits.</p>
       </div>
     </div>
-    <p class="price-note reveal">Prices current to January 2026 and may increase.</p>
+    <p class="price-note reveal">All prices are in NZ dollars.</p>
   </div>
 </section>
 
@@ -526,8 +537,9 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
           <label for="f-interest">What are you interested in?</label>
           <select id="f-interest">
             <option value="">Select an option</option>
-            <option>Weekly lessons (term block)</option>
-            <option>Casual lesson</option>
+            <option>Prepaid term ($420 for 10 lessons)</option>
+            <option>Weekly pay-as-you-go ($50 per lesson)</option>
+            <option>Casual lesson ($55)</option>
             <option>Holiday programme</option>
             <option>Birthday party</option>
             <option>Overnight camp</option>
