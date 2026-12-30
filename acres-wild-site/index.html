@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,450;0,9..144,600;1,9..144,450;1,9..144,600&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-S5R35X39JM"></script>
+<script>const liveSite=["acreswildridingschool.co.nz","www.acreswildridingschool.co.nz"].includes(location.hostname); if(liveSite){const tag=document.createElement("script");tag.src="https://www.googletagmanager.com/gtag/js?id=G-S5R35X39JM";document.head.append(tag)}</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -231,6 +231,192 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
   .gallery-grid img{transition:none}
   .btn{transition:none}
 }
+
+/* Navigation and controls */
+:root{--honey:#EAC073;--gold-deep:#84591C}
+html{scroll-padding-top:76px}
+nav{transition:height .25s,box-shadow .25s}
+nav.scrolled{height:64px}
+.nav-logo img{transition:height .25s}
+.scrolled .nav-logo img{height:46px}
+.nav-links a:not(.nav-cta){position:relative;padding:14px 0}
+.nav-links a:not(.nav-cta)::after{content:'';position:absolute;inset:auto 0 4px;height:2px;background:var(--honey);transform:scaleX(0);transition:transform .22s}
+.nav-links a:is(:hover,[aria-current])::after{transform:scaleX(1)}
+.nav-links a:is(:hover,[aria-current]){color:var(--honey)}
+.btn-gold,.nav-links .nav-cta,.mobile-menu .m-cta:not(.alt),.nav-enquire{background:var(--honey);color:var(--pine);box-shadow:none}
+.btn-gold:hover,.nav-links .nav-cta:hover,.nav-enquire:hover{background:#F8D594;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.nav-enquire{display:none}
+.mobile-menu{max-width:none;max-height:none;width:100%;height:100%;border:0;padding:72px 20px 36px;gap:clamp(20px,4vh,32px);overflow:auto;justify-content:safe center}
+.mobile-menu:not([open]){display:none}
+.mobile-menu[open]{opacity:1;pointer-events:auto}
+.menu-close{position:absolute;right:14px;top:10px;width:48px;height:48px;font:32px/1 var(--body);color:var(--cream);background:none;border:none;cursor:pointer}
+body:has(.mobile-menu[open]){overflow:hidden}
+
+/* Keep the riders visible beside the title */
+#hero{min-height:clamp(680px,89svh,960px);align-items:center}
+#hero-a{background-image:url('images/gallery-new-30.jpg')}
+#hero::after{background:linear-gradient(90deg,rgba(9,30,20,.89),rgba(12,33,23,.64) 34%,rgba(12,33,23,.04) 76%),linear-gradient(0deg,#0d241988,transparent 58%)}
+.hero-content{padding:132px 28px 62px}
+.hero-eyebrow{display:flex;align-items:center;gap:14px;font-size:.76rem;letter-spacing:.16em;color:#F5D79E}
+.hero-eyebrow::before{content:'';height:1px;width:38px;background:currentColor}
+.hero-content h1{font-size:clamp(3.35rem,5.55vw,5.05rem);line-height:1.04;letter-spacing:-.035em;max-width:none}
+.hero-content h1 em{display:block;color:#F6CF89}
+.hero-sub{font-size:1.16rem;line-height:1.55;max-width:44ch;color:var(--white);margin:24px 0 30px}
+.hero-btns{align-items:center;gap:26px}
+.hero-btns .btn-gold{padding:18px 24px}
+.hero-btns .btn-gold::after{content:'→';font:20px/0 var(--body);margin-left:14px;vertical-align:-1px}
+.hero-btns .btn-ghost{padding:15px 0;border:0;border-radius:0;text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--honey)}
+.hero-btns .btn-ghost:hover{background:none;color:#F5D79E}
+.section-title{text-wrap:balance;letter-spacing:-.025em}
+.section{padding:clamp(72px,7vw,100px) 0}
+.parents-grid,.steps,.price-grid,.gallery-grid{margin-top:48px}
+#pricing .eyebrow,.price small{color:var(--honey)}
+.price-label{color:#C7DCC1;line-height:1.4}
+.price-sub,.price-note{color:#DCE5D8}
+.price-card p.desc{color:var(--cream)}
+@media(max-width:1050px){
+  .nav-links{gap:20px}
+  .step,.price-card{padding:32px 22px}
+}
+@media(max-width:900px){
+  html{scroll-padding-top:68px}
+  nav{height:68px}
+  nav.scrolled{height:58px}
+  .nav-inner{padding:0 12px 0 20px;gap:8px}
+  .nav-logo img{height:46px}
+  .scrolled .nav-logo img{height:40px}
+  .nav-enquire{display:block;margin-left:auto;text-decoration:none;padding:14px 16px;font:700 .75rem/1 var(--body);letter-spacing:.09em;text-transform:uppercase;border-radius:6px}
+  .hamburger{min-height:44px;justify-content:center}
+  .section{padding:60px 0}
+  .steps,.parents-grid,.price-grid,.gallery-grid{margin-top:34px}
+  .step{padding:24px}
+  .step-num{float:left;width:36px;height:36px;font-size:1.1rem;margin:0 14px 0 0}
+  .step h3{line-height:36px}
+  .step p{clear:both}
+  .price-grid,.price-grid + .price-grid,.steps{gap:18px}
+  .price-grid + .price-grid{margin-top:18px}
+  .price-label{margin-bottom:10px}
+  .price-card{padding:26px 24px}
+  .price{font-size:2.45rem}
+  .price-sub{margin:8px 0 12px}
+  .rosette{width:62px;right:16px;top:-16px}
+  .contact-grid{gap:32px}
+  .map-wrap iframe{height:275px}
+}
+@media(max-width:650px){
+  #hero{min-height:clamp(650px,91svh,800px);align-items:flex-end}
+  .hero-layer{top:58px;bottom:32%;background-position:66% center}
+  #hero::after{background:linear-gradient(0deg,#112E22 0%,#112E22 33%,rgba(13,38,26,.88) 45%,rgba(12,31,20,.08) 80%)}
+  .hero-content{padding:clamp(220px,32svh,290px) 22px 40px}
+  .hero-eyebrow{font-size:.68rem;letter-spacing:.11em;gap:9px;margin-bottom:16px;text-shadow:0 1px 5px #14281A}
+  .hero-eyebrow::before{width:22px}
+  .hero-content h1{font-size:clamp(2.42rem,11.3vw,3.55rem)}
+  .hero-sub{font-size:1.04rem;line-height:1.5;margin:18px 0 24px}
+  .hero-btns{gap:18px}
+  .hero-btns .btn{font-size:.73rem;letter-spacing:.07em}
+  .hero-btns .btn-gold{padding:17px 15px}
+  .hero-btns .btn-gold::after{margin-left:8px}
+  .wrap{padding:0 21px}
+  .rail{padding:16px 0}
+  .rail-inner{display:grid;grid-template-columns:1fr 1fr;padding:0 8px;gap:8px 0;font-size:.66rem;letter-spacing:.06em}
+  .rail-inner span+span::before{display:none}
+  .rail-inner span:nth-child(even){border-left:1px solid var(--rail)}
+  .section{padding:50px 0}
+  .about-imgs img:first-child{height:245px}
+  .about-imgs img:last-child{height:154px}
+  .parents-grid{gap:26px}
+  .parent-card h3{margin:12px 0 6px}
+  .contact-info,.form-card,.frow>*{min-width:0;overflow-wrap:anywhere}
+  .form-card{padding:26px 18px}
+  select{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  nav,.nav-logo img,.nav-links a::after{transition:none}
+}
+@media(max-width:350px){
+  .hero-btns{gap:12px}
+  .hero-btns .btn-gold::after{display:none}
+  .hero-btns .btn-gold{padding-inline:12px}
+  .hero-content{padding-inline:16px}
+}
+#contact-form,#contact-details{scroll-margin-top:26px}
+
+/* Enquiries and photo viewer */
+body:has(dialog[open]){overflow:hidden}
+dialog{border:none;margin:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(7,25,17,.74);backdrop-filter:blur(5px)}
+#booking{width:min(560px,94vw);max-height:92dvh;border-radius:20px;background:var(--white);overscroll-behavior:contain}
+#booking .form-card{opacity:1;transform:none;padding:0 32px 26px;box-shadow:none}
+.form-head{background:var(--white);padding:0 0 16px}
+#booking .form-head{position:sticky;top:0;padding:24px 40px 12px 0;z-index:1}
+.form-head h3{line-height:1.15;font-size:1.65rem}
+.form-head p,.form-help,.call-note{font-size:.94rem;line-height:1.4;color:#415549}
+.form-help{margin:0 0 14px}
+.form-head .eyebrow{margin-bottom:9px;font-size:.68rem}
+.dismiss,.viewer-nav{border:0;cursor:pointer;width:44px;height:44px;border-radius:50%;font:26px/1 var(--body);background:var(--cream);color:var(--pine)}
+.contact-grid .form-card .dismiss{display:none}
+.form-head .dismiss{position:absolute;right:-8px;top:18px}
+.fgroup{margin-bottom:14px;min-width:0}
+.fgroup label{line-height:1.25;letter-spacing:.08em;margin-bottom:6px}
+.fgroup input,.fgroup select,.fgroup textarea{padding:11px 12px;min-width:0;max-width:100%}
+.fgroup textarea{min-height:74px;display:block}
+.fgroup input:user-invalid{border-color:#A33B2E}
+.call-note{text-align:center;margin-top:12px}
+.call-note a{color:var(--pine);font-weight:700}
+.test-note{font:700 .77rem/1.4 var(--body);padding:7px 10px;background:#F9EDD1;color:#624217;border-radius:6px;margin-top:8px}
+.form-msg{padding:14px;border-radius:8px;background:var(--meadow);white-space:pre-line;overflow-wrap:anywhere;line-height:1.45}
+.form-msg.error{background:#fff0eb;color:#913321}
+.form-msg:not(:empty){display:block}
+.price-action{align-self:flex-start;margin-top:auto;padding:20px 0 5px;border:none;border-bottom:1px solid #EAC07380;background:none;color:#F5D79E;font:700 1rem/1.4 var(--body);cursor:pointer;text-align:left}
+.price-action::after{content:' →';padding-left:6px}
+.price-action:hover{color:white;border-color:white}
+.cdetail{margin-top:22px;gap:14px}
+.cdetail a{overflow-wrap:anywhere}
+.cicon{width:42px;height:42px;flex-basis:42px}
+.hours{line-height:1.32}
+.hours td:first-child{padding-right:14px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+.contact-actions a,.view-all{background:var(--pine);color:var(--white);font:700 .98rem var(--body);padding:14px 18px;border:1px solid var(--pine);border-radius:8px;text-decoration:none;cursor:pointer}
+.contact-actions a+a{color:var(--pine);background:transparent}
+.contact-actions a:hover,.view-all:hover{background:var(--honey);color:var(--ink)}
+.gallery-grid button{border:none;width:100%;height:100%;cursor:zoom-in;background:var(--meadow);display:block}
+.gallery-grid button:focus-visible{outline-offset:-5px}
+.view-all{margin:24px auto 0;display:block}
+#viewer{width:100%;height:100dvh;max-width:none;max-height:none;background:#0D211A;color:var(--cream);padding:16px 3vw;overscroll-behavior:contain}
+#viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
+.viewer-bar,.viewer-foot{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.viewer-bar strong{font:600 1.35rem var(--disp)}
+#viewer button{background:#FFFFFF17;color:white;flex-shrink:0}
+#viewer button:hover{background:#FFFFFF36}
+#viewer img{width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+.viewer-foot{text-align:center;line-height:1.3;font-size:.95rem;min-height:60px}
+.viewer-foot span{display:block;color:var(--honey);font-weight:700;margin-bottom:4px}
+@media(max-width:600px){
+ #booking{width:100%;max-width:none;max-height:94dvh;margin:auto 0 0;border-radius:20px 20px 0 0}
+ #booking .form-card{padding:0 20px max(24px,env(safe-area-inset-bottom))}
+ .form-head h3{font-size:1.4rem}
+ .form-head .eyebrow{margin-bottom:6px}
+ .frow{gap:0}
+ .cdetail{gap:10px}
+ .cdetail a,.hours{font-size:.94rem}
+ .cicon{flex-basis:34px;width:34px;height:34px}
+ .cicon svg{width:18px;height:18px}
+ .contact-actions a{padding:13px;font-size:.91rem}
+ .viewer-foot{gap:8px;font-size:.85rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ #booking[open]{animation:panel-in .25s ease-out}
+ @keyframes panel-in{from{opacity:0;transform:translateY(30px)}}
+}
+
+@media(max-width:640px){
+ footer .nl-block{display:grid;grid-template-columns:minmax(0,1fr)}
+ footer .nl-form,footer .nl-copy{min-width:0;max-width:100%}
+ footer .nl-form input[type=email]{flex:1 1 100%;width:100%}
+ footer .nl-form button{width:100%}
+}
+@media(max-height:600px){#booking .form-head{position:relative}}
 </style>
 </head>
 <body>
@@ -248,13 +434,15 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact-details" class="nav-cta">Book a Lesson</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+    <a class="nav-enquire" href="#contact-form">Enquire</a>
+    <button aria-controls="mobile-menu" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
-<div class="mobile-menu" id="mobile-menu">
+<dialog class="mobile-menu" id="mobile-menu" aria-label="Site menu">
+  <button class="menu-close" type="button" aria-label="Close menu" onclick="closeMenu()">×</button>
   <a href="#about" onclick="closeMenu()">About</a>
   <a href="#how" onclick="closeMenu()">How It Works</a>
   <a href="#pricing" onclick="closeMenu()">Pricing</a>
@@ -262,19 +450,19 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
   <a href="#contact-details" class="m-cta" onclick="closeMenu()">Book a Lesson</a>
   <a href="#contact-form" class="m-cta alt" onclick="closeMenu()">Send a Message</a>
   <a href="tel:0274546516" class="m-phone">or call (027) 454 6516</a>
-</div>
+</dialog>
 
 <!-- HERO -->
 <header id="hero">
   <div class="hero-layer" id="hero-a"></div>
   <div class="hero-layer" id="hero-b" style="opacity:0"></div>
   <div class="hero-content hero-load">
-    <p class="hero-eyebrow">Hawke's Bay · Children &amp; Adults · 35 years teaching</p>
-    <h1>The most fun you'll have <em>on horseback</em></h1>
-    <p class="hero-sub">Horse riding lessons for children aged 5 and up and adults of all experience levels, led by experienced equestrian and instructor Janine Emerson.<br><br>Whether you're getting in the saddle for the very first time, returning to riding after years away, or looking to develop your jumping and horsemanship skills, you'll feel right at home at Acreswild.</p>
+    <p class="hero-eyebrow">Hawke's Bay · 35+ years teaching</p>
+    <h1>The most fun<br>you'll have <em>on horseback</em></h1>
+    <p class="hero-sub">Horse riding lessons in Hawke’s Bay for adults and children aged 5 and up. From your first ride to finding your confidence in the saddle again, you’re welcome here.</p>
     <div class="hero-btns">
       <a href="#contact-details" class="btn btn-gold">Book a Lesson</a>
-      <a href="#about" class="btn btn-ghost">Learn More</a>
+      <a href="#pricing" class="btn btn-ghost">Explore Pricing</a>
     </div>
   </div>
 </header>
@@ -282,7 +470,7 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
 <!-- FACTS RAIL -->
 <div class="rail" role="presentation">
   <div class="rail-inner">
-    <span>Ages 5 through to adults</span>
+    <span>Children &amp; adults</span>
     <span>Term blocks of 10</span>
     <span>Holiday programmes</span>
     <span>Fun days</span>
@@ -470,6 +658,7 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
       <figure class="mobile-pick"><img src="images/gallery-new-30.jpg" alt="Riders and instructors at Acreswild in golden evening light" loading="lazy" /></figure>
       <figure><img src="images/gallery-new-31.jpg" alt="A young rider standing on her pony in the arena at Acreswild" loading="lazy" /></figure>
     </div>
+    <button class="view-all" id="all-photos">View all photos</button>
   </div>
 </section>
 
@@ -512,17 +701,24 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
             </table>
           </div>
         </div>
+        <div class="contact-actions"><a href="tel:0274546516">Call Janine</a><a href="https://maps.app.goo.gl/CbvjhD9BAe1ZBcDR7" target="_blank" rel="noopener">Get directions ↗</a></div>
         <a class="fb-link" href="https://www.facebook.com/Acreswild-Riding-School-0274546516-136093489792990" target="_blank" rel="noopener">Follow us on Facebook</a>
         <p style="margin-top:26px;font-size:.92rem;font-style:italic;color:#5B6B60">Got a suitable pony for sale? Janine would love to hear from you.</p>
       </div>
 
       <div class="form-card reveal" id="contact-form">
-        <h3>Send a message</h3>
-        <p>We'll get back to you as soon as we can.</p>
+        <div class="form-head"><button type="button" class="dismiss" id="close-request" aria-label="Close enquiry">×</button>
+        <span class="eyebrow">Acreswild · Enquiries</span>
+        <h3 id="request-title">Send a message</h3>
+        <p id="detail"></p>
+        <div class="test-note" id="test-note" hidden>Preview only · Use sample details. Nothing will be sent.</div></div>
+        <form id="request">
+        <p class="form-help">Name and either phone or email are required.</p>
+        
         <div class="frow">
           <div class="fgroup">
             <label for="f-name">Your name</label>
-            <input id="f-name" type="text" placeholder="Jane Smith" autocomplete="name" />
+            <input required id="f-name" type="text" placeholder="Jane Smith" autocomplete="name" />
           </div>
           <div class="fgroup">
             <label for="f-phone">Phone</label>
@@ -548,16 +744,22 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
             <option>Something else</option>
           </select>
         </div>
-        <div class="fgroup">
-          <label for="f-child">Rider's age &amp; experience level</label>
-          <input id="f-child" type="text" placeholder="e.g. adult beginner or age 8, riding for a year" />
+        
+        <div id="extras" hidden><div class="frow">
+          <div class="fgroup"><label id="date-label" for="date">Preferred date</label><input id="date" type="date"></div>
+          <div class="fgroup" id="count-wrap"><label id="count-label" for="count">Number of riders</label><input id="count" type="number" min="1"></div>
+        </div></div>
+        <div class="fgroup" id="duration-wrap" hidden><label for="duration">Session</label><select id="duration"><option value="">No preference</option><option>Half day ($50)</option><option>Full day ($75)</option></select></div>
+        <div class="fgroup"><label id="rider-label" for="f-child">Rider's age &amp; experience level</label>
+          <input id="f-child" type="text" placeholder="e.g. adult, complete beginner" />
         </div>
         <div class="fgroup">
           <label for="f-msg">Message</label>
           <textarea id="f-msg" placeholder="Any questions or details..."></textarea>
         </div>
-        <button class="btn btn-gold" style="width:100%" onclick="handleSubmit()">Send Message</button>
-        <p class="form-msg" id="form-msg"></p>
+        <button class="btn btn-gold" style="width:100%" type="submit" id="send">Send Message</button>
+        <p class="form-msg" id="form-msg" role="status"></p>
+        <p class="call-note">Prefer to talk? <a href="tel:0274546516">Call Janine</a></p></form>
       </div>
 
       <div class="map-wrap reveal">
@@ -572,6 +774,14 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
 </section>
 
 <!-- FOOTER -->
+<dialog id="booking" aria-labelledby="request-title"></dialog>
+<dialog id="viewer" aria-label="Acreswild photo gallery">
+  <div class="viewer-bar"><strong>Life at Acreswild</strong><button class="dismiss" id="close-photo" aria-label="Close gallery">×</button></div>
+  <img id="photo" alt="">
+  <div class="viewer-foot"><button class="viewer-nav" id="prev" aria-label="Previous photo">←</button>
+    <div aria-live="polite"><span id="position"></span><p id="caption"></p></div>
+    <button class="viewer-nav" id="next" aria-label="Next photo">→</button></div>
+</dialog>
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -605,12 +815,12 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
         <p>The occasional update from the yard &mdash; lesson spots, holiday programmes, that sort of thing.</p>
       </div>
       <form class="nl-form" id="nl-form" method="POST"
-            action="https://d208d945.sibforms.com/serve/MUIFAHSv6k-2o_6I456CP781Z2w9ZmD0gwz2zrIk3uhdf0TmL0r3Mu7PckI8F8hZGMMJjs2ewIuHv6MP3glUn2YOIIO5PEneImtS0P_RuZMlqbVNoAD6_0MREmCXpOn0k0ex7YBW4-m79IojDGmYgElWTHaMDOeFFn48baZk6Ieb7gR0NrWrYBoRN58izsKBGfYHXC8FD8iHwvITbA=="
+            data-endpoint="https://d208d945.sibforms.com/serve/MUIFAHSv6k-2o_6I456CP781Z2w9ZmD0gwz2zrIk3uhdf0TmL0r3Mu7PckI8F8hZGMMJjs2ewIuHv6MP3glUn2YOIIO5PEneImtS0P_RuZMlqbVNoAD6_0MREmCXpOn0k0ex7YBW4-m79IojDGmYgElWTHaMDOeFFn48baZk6Ieb7gR0NrWrYBoRN58izsKBGfYHXC8FD8iHwvITbA=="
             novalidate>
         <input type="email" name="EMAIL" placeholder="Your email address" required autocomplete="email" aria-label="Email address">
         <input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
         <input type="hidden" name="locale" value="en">
-        <button type="submit">Subscribe</button>
+        <button type="submit" disabled>Subscribe</button>
         <p class="nl-msg" id="nl-msg"></p>
       </form>
     </div>
@@ -618,13 +828,20 @@ footer{background:var(--pine);color:rgba(247,242,231,.75);padding:64px 0 40px}
     (function(){
       var f=document.getElementById('nl-form'),m=document.getElementById('nl-msg');
       if(!f)return;
+      f.querySelector('button').disabled=false;
+      m.setAttribute('role','status');
+      if(!liveSite){
+        f.querySelector('button').textContent='Test signup';
+        m.className='nl-msg ok';m.textContent='Preview only. No subscription will be created.';
+      }
       f.addEventListener('submit',function(e){
         e.preventDefault();
         var email=f.EMAIL.value.trim();
-        if(!email||email.indexOf('@')<0){m.textContent='Please enter a valid email address.';m.className='nl-msg err';return;}
+        if(!email||!f.EMAIL.validity.valid){m.textContent='Please enter a valid email address.';m.className='nl-msg err';return;}
+        if(!liveSite){m.className='nl-msg ok';m.textContent='Test complete. No address was submitted.';return;}
         var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending\u2026';
-        fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
-          .then(function(){m.textContent='Almost there \u2014 check your inbox and click the confirmation link.';m.className='nl-msg ok';f.reset();})
+        fetch(f.dataset.endpoint,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+          .then(function(r){if(!r.ok)throw Error();m.textContent='Almost there \u2014 check your inbox and click the confirmation link.';m.className='nl-msg ok';f.reset();})
           .catch(function(){m.textContent='Something went wrong. Please try again shortly.';m.className='nl-msg err';})
           .finally(function(){btn.disabled=false;btn.textContent='Subscribe';});
       });
@@ -645,57 +862,37 @@ var FORMSPREE_ENDPOINT = 'https://formspree.io/f/mlgyzlbo';
 
 /* ---------- nav ---------- */
 var nav = document.getElementById('nav');
-window.addEventListener('scroll', function(){
-  nav.classList.toggle('scrolled', window.scrollY > 10);
-}, {passive:true});
-
+var menu = document.getElementById('mobile-menu');
+var trigger = document.getElementById('hamburger');
 function toggleMenu(){
-  var b = document.getElementById('hamburger');
-  var m = document.getElementById('mobile-menu');
-  var open = m.classList.toggle('open');
-  b.classList.toggle('open', open);
-  b.setAttribute('aria-expanded', open);
-  document.body.style.overflow = open ? 'hidden' : '';
+  menu.showModal();
+  trigger.setAttribute('aria-expanded','true');
 }
-function closeMenu(){
-  document.getElementById('hamburger').classList.remove('open');
-  document.getElementById('mobile-menu').classList.remove('open');
-  document.getElementById('hamburger').setAttribute('aria-expanded','false');
-  document.body.style.overflow = '';
+function closeMenu(){ menu.close(); }
+menu.addEventListener('close', function(){trigger.setAttribute('aria-expanded','false');});
+window.matchMedia('(min-width:901px)').addEventListener('change',function(e){
+  if(e.matches && menu.open) closeMenu();
+});
+var links = Array.from(nav.querySelectorAll('.nav-links a'));
+var targets = links.map(function(link){return document.querySelector(link.hash);});
+var currentLink;
+function updateNav(){
+  nav.classList.toggle('scrolled',window.scrollY>32);
+  var active;
+  targets.forEach(function(el,i){
+    if(el.getBoundingClientRect().top <= 135) active=links[i];
+  });
+  if(active!==currentLink){
+    if(currentLink) currentLink.removeAttribute('aria-current');
+    if(active) active.setAttribute('aria-current','location');
+    currentLink=active;
+  }
 }
+window.addEventListener('scroll',updateNav,{passive:true});
+window.addEventListener('resize',updateNav);
+updateNav();
 
-/* ---------- hero slideshow ---------- */
-var heroImages = [
-  'images/gallery-new-30.jpg'
-];
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var layerA = document.getElementById('hero-a');
-var layerB = document.getElementById('hero-b');
-var heroIdx = 0, showingA = true;
-
-layerA.style.backgroundImage = "url('" + heroImages[0] + "')";
-
-function preload(src, cb){
-  var i = new Image();
-  i.onload = cb; i.onerror = cb;
-  i.src = src;
-}
-
-if (!reduceMotion && heroImages.length > 1) {
-  setInterval(function(){
-    heroIdx = (heroIdx + 1) % heroImages.length;
-    var next = heroImages[heroIdx];
-    preload(next, function(){
-      var incoming = showingA ? layerB : layerA;
-      var outgoing = showingA ? layerA : layerB;
-      incoming.style.backgroundImage = "url('" + next + "')";
-      incoming.style.opacity = '1';
-      outgoing.style.opacity = '0';
-      showingA = !showingA;
-    });
-  }, 4000);
-}
-
 /* ---------- scroll reveal ---------- */
 if (!reduceMotion && 'IntersectionObserver' in window) {
   var io = new IntersectionObserver(function(entries){
@@ -709,48 +906,156 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
 }
 
 /* ---------- form ---------- */
-function val(id){ return document.getElementById(id).value.trim(); }
-function handleSubmit(){
-  var name = val('f-name'), phone = val('f-phone'), email = val('f-email');
-  var interest = val('f-interest'), child = val('f-child'), msg = val('f-msg');
-  var out = document.getElementById('form-msg');
 
-  if (!name || (!phone && !email)) {
-    out.textContent = 'Please add your name and a phone number or email so we can get back to you.';
-    out.style.display = 'block';
-    out.style.color = '#A33B2E';
-    return;
-  }
-
-  var body = 'Name: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email +
-             '\nInterested in: ' + interest + '\nRider: ' + child + '\n\n' + msg;
-
-  if (FORMSPREE_ENDPOINT) {
-    fetch(FORMSPREE_ENDPOINT, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify({name:name, phone:phone, email:email, interest:interest, child:child, message:msg})
-    }).then(function(r){
-      out.style.display = 'block';
-      if (r.ok) {
-        out.style.color = '#1C3A2B';
-        out.textContent = "Thanks " + name.split(' ')[0] + ", your message is on its way. We'll be in touch soon.";
-      } else {
-        out.style.color = '#A33B2E';
-        out.textContent = "Something went wrong sending that. Please try emailing us directly at info@acreswildridingschool.co.nz";
-      }
-    }).catch(function(){
-      out.style.display = 'block';
-      out.style.color = '#A33B2E';
-      out.textContent = "Something went wrong sending that. Please try emailing us directly at info@acreswildridingschool.co.nz";
-    });
-  } else {
-    window.location.href = 'mailto:info@acreswildridingschool.co.nz'
-      + '?subject=' + encodeURIComponent('Lesson enquiry from ' + name)
-      + '&body=' + encodeURIComponent(body);
-  }
+const get = id=>document.getElementById(id);
+const panel=get('booking'), card=get('contact-form'), home=card.parentElement;
+const interest=get('f-interest'), form=get('request'), statusBox=get('form-msg');
+const services=[
+  ['Send a message','Tell Janine a little about your rider.'],
+  ['Enquire about a term','Prepaid term · $420 for 10 lessons','Preferred start date'],
+  ['Ask about a weekly spot','Weekly lessons for children · $50 per lesson','Preferred start date'],
+  ['Plan a casual ride','Children $55 · Adults $60','Preferred date'],
+  ['Plan a casual ride','Children $55 · Adults $60','Preferred date'],
+  ['Join a holiday programme','Half day $50 · Full day $75','Preferred date','Number of riders'],
+  ['Plan a birthday party','Party rides · $45 per rider · Minimum 5 riders','Preferred date','Number of riders'],
+  ['Ask about camp','Overnight camp · $145','Preferred start date','Number of riders'],
+  ['Plan a school visit','Tell us about your group for a tailored quote.','Preferred date','Group size'],
+  ['Send a message','How can Janine help?']
+];
+const choices=['Select an option','Prepaid term','Weekly pay-as-you-go','Casual lesson · Child','Casual lesson · Adult 18+','Holiday programme','Birthday party','Overnight camp','School visit','Something else'];
+Array.from(interest.options).forEach((opt,i)=>{
+  opt.value=opt.value;
+  opt.textContent=choices[i];
+});
+function renderFields(){
+  const i=interest.selectedIndex, [title,detail,date,count]=services[i];
+  get('request-title').textContent=title;
+  get('detail').textContent=detail;
+  get('extras').hidden=!date;
+  get('count-wrap').hidden=!count;
+  get('date-label').textContent=date||'Preferred date';
+  get('count-label').textContent=count||'Number of riders';
+  get('count').min=i===6?5:1;
+  get('count').placeholder=i===6?'5 or more':'How many?';
+  get('rider-label').textContent=count?'Rider ages and experience':"Rider’s age and experience";
+  get('f-child').placeholder=count?'e.g. Ages 8 to 10, beginners':i===3?'e.g. 8, beginner':'e.g. Adult, returning to riding';
+  get('duration-wrap').hidden=i!==5;
+  get('f-child').parentElement.hidden=i===9;
+  for(const field of form.querySelectorAll('input,select')) field.disabled=!!field.closest('[hidden]');
 }
+interest.addEventListener('change',()=>{
+  get('count').value='';get('duration').selectedIndex=0;
+  renderFields();
+});
+function showPanel(index){
+  if(menu.open) closeMenu();
+  if(index!==undefined && index!==interest.selectedIndex){
+    interest.selectedIndex=index;
+    interest.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  panel.append(card);
+  panel.showModal();
+  panel.scrollTop=0;
+}
+panel.addEventListener('close',()=>home.insertBefore(card,home.querySelector('.map-wrap')));
+get('close-request').onclick=()=>panel.close();
+panel.addEventListener('click',e=>{
+  if(e.target!==panel)return;
+  const r=panel.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
+});
+document.querySelectorAll('.nav-cta,.nav-enquire,.m-cta,.hero-btns .btn-gold').forEach(a=>{
+  a.setAttribute('aria-haspopup','dialog');
+  a.onclick=e=>{e.preventDefault();showPanel(a.classList.contains('alt')?9:undefined)};
+});
+const actions=['Enquire about term lessons','Ask about a weekly spot','Enquire about a casual ride','Check holiday availability','Plan a birthday party','Enquire about camp','Plan a school visit'];
+document.querySelectorAll('.price-card').forEach((el,i)=>{
+  const button=document.createElement('button');
+  button.className='price-action';button.textContent=actions[i];
+  button.setAttribute('aria-haspopup','dialog');
+  button.onclick=()=>showPanel([1,2,3,5,6,7,8][i]);
+  if(i===2){
+    button.textContent='Enquire for a child';
+    const adult=button.cloneNode(true);
+    adult.textContent='Enquire for an adult';adult.onclick=()=>showPanel(4);
+    el.append(button,adult);
+  }else el.append(button);
+});
+if(!liveSite){
+  get('test-note').hidden=false;
+  get('send').textContent='Test enquiry';
+}
+function report(message,error=false){
+  statusBox.classList.toggle('error',error);
+  statusBox.textContent=message;
+  if(message)statusBox.scrollIntoView({block:'nearest'});
+}
+form.oninput=()=>report('');
+form.onchange=()=>report('');
+form.onsubmit=async e=>{
+  e.preventDefault();
+  const val=id=>get(id).disabled?'':get(id).value.trim();
+  const name=val('f-name'),phone=val('f-phone'),email=val('f-email');
+  if(!name||(!email&&!phone)){
+    report('Please enter your name and either a phone number or an email address.',true);
+    get(!name?'f-name':'f-phone').focus();return;
+  }
+  const lines=[];
+  if(val('date'))lines.push(get('date-label').textContent+' · '+val('date').split('-').reverse().join('/'));
+  if(val('count'))lines.push(get('count-label').textContent+' · '+val('count'));
+  if(val('duration'))lines.push('Session · '+val('duration'));
+  if(val('f-msg'))lines.push(val('f-msg'));
+  const payload={name,phone,email,interest:interest.value,child:val('f-child'),message:lines.join('\n')};
+  const btn=get('send'),label=btn.textContent;
+  if(btn.disabled)return;
+  btn.disabled=true;btn.textContent=liveSite?'Sending…':'Checking…';
+  try{
+    if(!liveSite){
+      await new Promise(resolve=>setTimeout(resolve,300));
+      report(['Test complete. Nothing was sent.',payload.interest,payload.child,payload.message].filter(Boolean).join('\n'));
+      return;
+    }
+    const result=await fetch(FORMSPREE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+    if(!result.ok)throw Error();
+    form.reset();renderFields();
+    report('Thanks, '+name.split(' ')[0]+'. Janine will be in touch. Your booking still needs to be confirmed.');
+  }catch(err){
+    report('We couldn’t confirm delivery. Please call Janine on 027 454 6516.',true);
+  }finally{btn.disabled=false;btn.textContent=label}
+};
+renderFields();
 
+const viewer=get('viewer'), photos=Array.from(document.querySelectorAll('.gallery-grid img'));
+let photoIndex=0, touchStart;
+function displayPhoto(n){
+  photoIndex=(n+photos.length)%photos.length;
+  const image=photos[photoIndex];
+  get('photo').src=image.src;get('photo').alt=image.alt;
+  get('position').textContent=(photoIndex+1)+' / '+photos.length;
+  get('caption').textContent=image.alt;
+}
+function view(n){displayPhoto(n);viewer.showModal()}
+photos.forEach((img,n)=>{
+  const button=document.createElement('button');
+  button.setAttribute('aria-label','View photo '+(n+1)+': '+img.alt);
+  img.replaceWith(button);button.append(img);button.onclick=()=>view(n);
+});
+get('all-photos').textContent='View all '+photos.length+' photos';
+get('all-photos').onclick=()=>view(0);
+get('close-photo').onclick=()=>viewer.close();
+get('prev').onclick=()=>displayPhoto(photoIndex-1);
+get('next').onclick=()=>displayPhoto(photoIndex+1);
+viewer.onkeydown=e=>{
+  if(e.key==='ArrowRight')displayPhoto(photoIndex+1);
+  if(e.key==='ArrowLeft')displayPhoto(photoIndex-1);
+};
+viewer.ontouchstart=e=>{touchStart=e.touches.length===1?e.touches[0]:null};
+viewer.ontouchend=e=>{
+  if(!touchStart)return;
+  const dx=e.changedTouches[0].clientX-touchStart.clientX,dy=e.changedTouches[0].clientY-touchStart.clientY;
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy))displayPhoto(photoIndex+(dx<0?1:-1));
+  touchStart=null;
+};
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
